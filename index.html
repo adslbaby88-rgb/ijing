@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霝動易學 — 讀懂易經．理解未來</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:      #080A10;
+    --ink-90:   #0e1018;
+    --ink-80:   #12151f;
+    --gold:     #C9A84C;
+    --gold-lt:  #e8c870;
+    --gold-dk:  #8a6e28;
+    --jade:     #1D8A6B;
+    --jade-lt:  #27b88e;
+    --jade-dk:  #145c47;
+    --cream:    #f0e8d4;
+    --text:     #c8c0b0;
+    --muted:    #6a6257;
+    --border:   rgba(201,168,76,0.18);
+    --serif:    'Noto Serif TC', serif;
+    --sans:     'Noto Sans TC', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dk); border-radius: 2px; }
+
+  /* ── NAV ── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(8,10,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.4s;
+  }
+  .nav-brand {
+    font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.1em; text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-brand span.glyph { font-size: 1.6rem; line-height: 1; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 400;
+    color: var(--muted); text-decoration: none; letter-spacing: 0.06em;
+    transition: color 0.25s; white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-links a.active { font-weight: 500; }
+
+  /* hamburger */
+  .nav-burger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+    background: none; border: none;
+  }
+  .nav-burger span {
+    display: block; width: 22px; height: 1.5px; background: var(--gold);
+    transition: all 0.3s;
+  }
+  .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .nav-mobile {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: rgba(8,10,16,0.98); backdrop-filter: blur(20px);
+    padding: 2rem; z-index: 999; border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile.open { display: block; }
+  .nav-mobile ul { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .nav-mobile a {
+    font-family: var(--sans); font-size: 1rem; color: var(--text);
+    text-decoration: none; letter-spacing: 0.08em;
+    display: block; padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 4rem 0;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(29,138,107,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-left { position: relative; z-index: 2; padding-right: 3rem; }
+
+  .hero-eyebrow {
+    font-family: var(--sans); font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.25em; color: var(--jade-lt); text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block; width: 32px; height: 1px; background: var(--jade);
+  }
+
+  .hero-title {
+    font-family: var(--serif); font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--cream); letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+  .hero-title .highlight {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: var(--serif); font-size: 1.2rem; font-weight: 300;
+    color: var(--gold); letter-spacing: 0.15em; margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.9; color: var(--text);
+    max-width: 520px; margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 0.8rem 2rem; font-family: var(--sans); font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+    color: var(--ink); border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+  .btn-outline {
+    padding: 0.8rem 2rem; font-family: var(--sans); font-size: 0.85rem;
+    font-weight: 400; letter-spacing: 0.1em;
+    background: transparent;
+    color: var(--gold); border: 1px solid var(--gold-dk);
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+  /* Hexagram display */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hex-stage {
+    position: relative; width: 380px; height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hex-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid var(--border);
+    animation: spinRing 40s linear infinite;
+  }
+  .hex-ring:nth-child(1) { width: 360px; height: 360px; animation-duration: 60s; }
+  .hex-ring:nth-child(2) { width: 280px; height: 280px; animation-duration: 40s; animation-direction: reverse; }
+  .hex-ring:nth-child(3) { width: 200px; height: 200px; animation-duration: 25s; border-color: rgba(29,138,107,0.2); }
+
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+
+  /* dots on rings */
+  .hex-ring::before, .hex-ring::after {
+    content: ''; position: absolute;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold);
+    top: -2px; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .hex-ring::after { top: auto; bottom: -2px; background: var(--jade); box-shadow: 0 0 8px var(--jade); }
+
+  .hex-center {
+    position: relative; z-index: 10;
+    text-align: center;
+  }
+
+  .hex-symbol {
+    font-size: 7rem; line-height: 1;
+    color: var(--gold);
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+    transition: opacity 0.5s;
+    display: block;
+    font-family: var(--serif);
+  }
+
+  .hex-name {
+    font-family: var(--serif); font-size: 1rem; color: var(--jade-lt);
+    margin-top: 0.5rem; letter-spacing: 0.15em;
+    min-height: 1.5em; display: block;
+  }
+
+  .hex-number {
+    font-family: var(--sans); font-size: 0.7rem; color: var(--muted);
+    letter-spacing: 0.2em; margin-top: 0.2rem;
+  }
+
+  /* floating mini hexagrams */
+  .hex-floats {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hex-float {
+    position: absolute; font-size: 1.4rem; color: var(--gold-dk);
+    animation: floatDrift 8s ease-in-out infinite;
+    opacity: 0.4;
+  }
+  @keyframes floatDrift {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-12px) rotate(5deg); opacity: 0.6; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 0; }
+
+  .container {
+    max-width: 1160px; margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.3em; color: var(--jade); text-transform: uppercase;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 48px; height: 1px; background: var(--jade-dk);
+  }
+
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--cream);
+    line-height: 1.2; margin-bottom: 0.8rem;
+  }
+
+  .section-sub {
+    font-family: var(--serif); font-size: 1.05rem;
+    color: var(--gold); font-weight: 300; letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .section-body {
+    font-size: 0.95rem; line-height: 1.95; color: var(--text);
+    max-width: 700px;
+  }
+
+  /* reveal animation */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none; border-top: 1px solid var(--border); margin: 0;
+  }
+
+  /* ── BELIEFS ── */
+  .beliefs-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .belief-card {
+    padding: 2.5rem; background: var(--ink-90);
+    border: none;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .belief-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--jade);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.4s;
+  }
+  .belief-card:hover::before { transform: scaleY(1); }
+  .belief-card:hover { background: var(--ink-80); }
+
+  .belief-card p {
+    font-family: var(--serif); font-size: 1rem;
+    line-height: 1.7; color: var(--text);
+  }
+  .belief-card p strong {
+    display: block; font-size: 1.05rem;
+    color: var(--cream); font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── ABOUT LAYOUT ── */
+  #about { background: var(--ink); }
+
+  .about-columns {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 5rem; align-items: start;
+    margin-top: 1rem;
+  }
+
+  .about-body p { margin-bottom: 1.2rem; }
+
+  .about-stats {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem; border: 1px solid var(--border);
+    background: var(--ink-90);
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .stat-item:hover { border-color: var(--gold-dk); }
+
+  .stat-icon { font-size: 1.8rem; line-height: 1; flex-shrink: 0; }
+
+  .stat-text { font-size: 0.9rem; line-height: 1.7; color: var(--text); }
+  .stat-text strong { display: block; color: var(--gold); font-weight: 500; margin-bottom: 0.2rem; }
+
+  /* ── FOUNDER ── */
+  #founder {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-80) 50%, var(--ink) 100%);
+  }
+
+  .founder-layout {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 4rem; margin-top: 3rem;
+  }
+
+  .founder-portrait {
+    position: relative;
+  }
+
+  .portrait-frame {
+    width: 260px; height: 320px;
+    border: 1px solid var(--border);
+    background: var(--ink-90);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .portrait-frame::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(29,138,107,0.12), transparent 70%);
+  }
+  .portrait-hex {
+    font-size: 6rem; color: rgba(201,168,76,0.3);
+    position: relative; z-index: 1; font-family: var(--serif);
+  }
+
+  .portrait-name {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.2rem; background: rgba(8,10,16,0.9);
+    text-align: center;
+  }
+  .portrait-name h3 {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+    color: var(--cream); letter-spacing: 0.1em;
+  }
+  .portrait-name p {
+    font-size: 0.75rem; color: var(--jade-lt); letter-spacing: 0.1em; margin-top: 0.2rem;
+  }
+
+  .founder-corner {
+    position: absolute; width: 20px; height: 20px; border-color: var(--gold);
+    border-style: solid;
+  }
+  .founder-corner.tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+  .founder-corner.br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+  .founder-content { }
+  .founder-content .section-title { margin-bottom: 0.4rem; }
+
+  .founder-title-tag {
+    display: inline-flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .tag {
+    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem; border: 1px solid var(--border);
+    color: var(--muted); background: var(--ink-90);
+  }
+
+  .founder-body p { font-size: 0.95rem; line-height: 1.95; color: var(--text); margin-bottom: 1.1rem; }
+  .founder-body strong { color: var(--cream); font-weight: 600; }
+
+  .founder-quote {
+    margin: 2.5rem 0; padding: 2rem 2.5rem;
+    border-left: 2px solid var(--gold);
+    background: var(--ink-90);
+  }
+  .founder-quote p {
+    font-family: var(--serif); font-size: 1.05rem; font-style: italic;
+    color: var(--cream); line-height: 1.8; margin: 0;
+  }
+  .founder-quote cite {
+    display: block; font-family: var(--sans); font-size: 0.8rem;
+    color: var(--gold); margin-top: 1rem; font-style: normal; letter-spacing: 0.1em;
+  }
+
+  .founder-works {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem;
+  }
+  .work-item {
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border); background: var(--ink-90);
+    transition: border-color 0.3s;
+  }
+  .work-item:hover { border-color: var(--jade-dk); }
+  .work-item .w-title {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--gold);
+    font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .work-item .w-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy { background: var(--ink); }
+
+  .phil-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 3rem; align-items: start;
+  }
+
+  .phil-left .section-body p { margin-bottom: 1.1rem; }
+
+  .phil-pillars { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .pillar {
+    padding: 1.8rem 2rem;
+    border: 1px solid var(--border); background: var(--ink-90);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .pillar:hover { border-color: var(--gold-dk); background: var(--ink-80); }
+
+  .pillar-num {
+    position: absolute; right: 1.5rem; top: 1.2rem;
+    font-family: var(--sans); font-size: 3rem; font-weight: 700;
+    color: rgba(201,168,76,0.06); line-height: 1;
+  }
+
+  .pillar h4 {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .pillar h4::before {
+    content: ''; display: inline-block; width: 6px; height: 6px;
+    background: var(--jade); border-radius: 50%;
+  }
+  .pillar p { font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+
+  /* ── SYSTEMS ── */
+  #systems {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-80) 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .systems-bg {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 35rem; line-height: 1; opacity: 0.025;
+    color: var(--gold); font-family: var(--serif);
+    pointer-events: none; user-select: none;
+  }
+
+  .systems-intro {
+    max-width: 680px; margin-bottom: 4rem;
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px; background: var(--border);
+    position: relative; z-index: 1;
+  }
+
+  .system-card {
+    background: var(--ink); padding: 2.5rem 1.8rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .system-card:hover { background: var(--ink-90); }
+
+  .system-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--jade), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .system-card:hover::after { transform: scaleX(1); }
+
+  .sys-num {
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.25em;
+    color: var(--jade); font-weight: 500; text-transform: uppercase;
+  }
+
+  .sys-glyph {
+    font-size: 2.5rem; line-height: 1;
+    color: var(--gold); font-family: var(--serif);
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.25));
+  }
+
+  .sys-title {
+    font-family: var(--serif); font-size: 1rem; font-weight: 700;
+    color: var(--cream); line-height: 1.3;
+  }
+
+  .sys-tag {
+    font-family: var(--sans); font-size: 0.72rem; color: var(--gold);
+    padding: 0.2rem 0.6rem; border: 1px solid var(--gold-dk);
+    display: inline-block; letter-spacing: 0.05em;
+    align-self: flex-start;
+  }
+
+  .sys-question {
+    font-family: var(--serif); font-size: 0.82rem;
+    color: var(--jade-lt); line-height: 1.6; font-style: italic;
+  }
+
+  .sys-desc {
+    font-size: 0.82rem; line-height: 1.75; color: var(--muted);
+    flex: 1;
+  }
+
+  /* ── KNOWLEDGE TREE ── */
+  #knowledge {
+    background: var(--ink);
+  }
+
+  .ktree-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 3rem; align-items: start;
+  }
+
+  .ktree-body p { font-size: 0.95rem; line-height: 1.95; color: var(--text); margin-bottom: 1.1rem; }
+
+  .ktree-visual {
+    position: relative; padding: 2rem;
+    border: 1px solid var(--border); background: var(--ink-90);
+  }
+
+  .tree-root {
+    text-align: center; padding: 1rem;
+    border: 1px solid var(--gold-dk); background: rgba(201,168,76,0.05);
+    margin-bottom: 1.5rem;
+  }
+  .tree-root h4 {
+    font-family: var(--serif); font-size: 1.1rem; color: var(--gold);
+    font-weight: 700; letter-spacing: 0.1em;
+  }
+
+  .tree-branches {
+    display: flex; flex-direction: column; gap: 0.8rem;
+    position: relative;
+  }
+  .tree-branches::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--gold-dk), var(--jade-dk));
+  }
+
+  .tree-branch {
+    padding: 0.8rem 1rem 0.8rem 1.5rem;
+    border-left: none;
+    background: var(--ink);
+    border: 1px solid var(--border);
+    border-left: none;
+    margin-left: 1.5rem;
+    position: relative; transition: background 0.25s, border-color 0.25s;
+  }
+  .tree-branch:hover { background: var(--ink-80); border-color: var(--jade-dk); }
+  .tree-branch::before {
+    content: ''; position: absolute;
+    left: -1.5rem; top: 50%; width: 1.5rem; height: 1px;
+    background: var(--jade-dk);
+  }
+
+  .branch-name {
+    font-family: var(--serif); font-size: 0.9rem; font-weight: 600;
+    color: var(--cream);
+  }
+  .branch-tag {
+    font-size: 0.72rem; color: var(--jade-lt); margin-top: 0.2rem;
+  }
+
+  .mission-list {
+    margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .mission-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 1.5rem; border: 1px solid var(--border);
+    background: var(--ink-90); transition: border-color 0.3s;
+  }
+  .mission-item:hover { border-color: var(--gold-dk); }
+
+  .mission-num {
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 700;
+    color: var(--gold-dk); line-height: 1; flex-shrink: 0; width: 2rem;
+  }
+
+  .mission-text { font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+  .mission-text strong { color: var(--cream); display: block; margin-bottom: 0.2rem; }
+
+  /* ── MANIFESTO ── */
+  #manifesto {
+    background: var(--ink-80);
+    position: relative; overflow: hidden;
+  }
+
+  .manifesto-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(29,138,107,0.05), transparent);
+  }
+
+  .manifesto-inner {
+    position: relative; z-index: 1;
+    max-width: 820px; margin: 0 auto;
+  }
+
+  .manifesto-header {
+    text-align: center; margin-bottom: 4rem;
+  }
+
+  .manifesto-header .section-label { justify-content: center; }
+  .manifesto-header .section-label::after { display: none; }
+  .manifesto-header .section-label::before {
+    content: ''; width: 48px; height: 1px; background: var(--jade-dk);
+  }
+
+  .manifesto-blocks {
+    display: flex; flex-direction: column; gap: 3rem;
+  }
+
+  .manifesto-block {
+    padding: 2.5rem; border: 1px solid var(--border);
+    background: rgba(8,10,16,0.5);
+    position: relative;
+  }
+
+  .manifesto-block .block-label {
+    position: absolute; top: -0.7rem; left: 2rem;
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em;
+    color: var(--jade); background: var(--ink-80);
+    padding: 0 0.8rem; text-transform: uppercase;
+  }
+
+  .manifesto-block p {
+    font-family: var(--serif); font-size: 1rem;
+    line-height: 1.95; color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+  .manifesto-block p:last-child { margin-bottom: 0; }
+  .manifesto-block p strong {
+    color: var(--cream); font-weight: 600;
+  }
+
+  .manifesto-commitments {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem;
+    margin: 2rem 0;
+  }
+  .commitment {
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border); background: var(--ink);
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: var(--serif); font-size: 0.9rem; color: var(--cream);
+  }
+  .commitment::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--jade); flex-shrink: 0;
+  }
+
+  .manifesto-coda {
+    text-align: center; margin-top: 3rem; padding: 3rem;
+    border: 1px solid var(--border);
+    background: rgba(8,10,16,0.6);
+  }
+  .manifesto-coda .coda-line {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 1rem; line-height: 1.4;
+  }
+  .manifesto-coda .coda-sub {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--gold);
+    letter-spacing: 0.1em; font-weight: 300;
+  }
+
+  /* ── CHARTER ── */
+  #charter { background: var(--ink); }
+
+  .charter-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .charter-card {
+    padding: 2.5rem; border: 1px solid var(--border);
+    background: var(--ink-90); position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .charter-card:hover { border-color: var(--gold-dk); background: var(--ink-80); }
+
+  .charter-card .chap-label {
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.25em;
+    color: var(--jade); text-transform: uppercase; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .charter-card .chap-label::before {
+    content: ''; display: inline-block; width: 1.5rem; height: 1px; background: var(--jade-dk);
+  }
+
+  .charter-card h4 {
+    font-family: var(--serif); font-size: 1.15rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+
+  .charter-card ul {
+    list-style: none; display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .charter-card ul li {
+    font-size: 0.88rem; line-height: 1.7; color: var(--text);
+    padding-left: 1.2rem; position: relative;
+  }
+  .charter-card ul li::before {
+    content: ''; position: absolute; left: 0; top: 0.65em;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--jade-dk);
+  }
+  .charter-card ul li strong { color: var(--gold); }
+
+  .charter-card p {
+    font-size: 0.88rem; line-height: 1.8; color: var(--text); margin-bottom: 0.8rem;
+  }
+
+  .charter-principles {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    margin-top: 1rem;
+  }
+  .principle {
+    padding: 1rem; border: 1px solid var(--border); background: var(--ink);
+  }
+  .principle h5 {
+    font-family: var(--serif); font-size: 0.88rem; color: var(--gold);
+    font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .principle p { font-size: 0.78rem; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  .charter-footer {
+    margin-top: 3rem; padding: 2rem 2.5rem;
+    border: 1px solid var(--border); background: var(--ink-90);
+    text-align: center;
+  }
+  .charter-footer p {
+    font-family: var(--serif); font-size: 1rem; color: var(--cream);
+    font-style: italic; margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+  .charter-footer .charter-motto {
+    font-family: var(--sans); font-size: 0.75rem; color: var(--jade-lt);
+    letter-spacing: 0.2em; font-style: normal; margin-top: 1rem; display: block;
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-80) 100%);
+  }
+
+  .pub-intro { max-width: 680px; margin-bottom: 3rem; }
+  .pub-intro .section-body p { margin-bottom: 1rem; }
+
+  .pub-series { margin-bottom: 4rem; }
+  .pub-series-title {
+    font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .pub-series-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .books-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+  }
+
+  .book-card {
+    background: var(--ink); padding: 2rem 1.8rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .book-card:hover { background: var(--ink-90); }
+
+  .book-vol {
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em;
+    color: var(--jade); text-transform: uppercase;
+  }
+
+  .book-title {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+    color: var(--cream); line-height: 1.3;
+  }
+
+  .book-desc {
+    font-size: 0.8rem; color: var(--muted); line-height: 1.6; flex: 1;
+  }
+
+  .book-tag {
+    font-size: 0.7rem; color: var(--gold-dk); letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem; border: 1px solid var(--border);
+    display: inline-block; align-self: flex-start;
+  }
+
+  .trilogy-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 0;
+  }
+
+  .trilogy-card {
+    padding: 2rem; border: 1px solid var(--jade-dk);
+    background: rgba(29,138,107,0.05);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .trilogy-card:hover { background: rgba(29,138,107,0.1); }
+
+  .trilogy-card .t-num {
+    font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em;
+    color: var(--jade); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .trilogy-card .t-title {
+    font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .trilogy-card .t-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); }
+
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.5rem; border: 1px solid var(--border);
+    background: var(--ink-90); text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-item:hover { border-color: var(--gold-dk); background: var(--ink-80); }
+
+  .contact-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; padding-top: 2px; }
+  .contact-text strong {
+    display: block; font-family: var(--sans); font-size: 0.7rem;
+    letter-spacing: 0.15em; color: var(--jade); text-transform: uppercase; margin-bottom: 0.2rem;
+  }
+  .contact-text span {
+    font-family: var(--sans); font-size: 0.9rem; color: var(--text);
+  }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label {
+    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.15em;
+    color: var(--jade); text-transform: uppercase;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--ink-90); border: 1px solid var(--border);
+    padding: 0.8rem 1rem; color: var(--text); font-family: var(--sans);
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold-dk);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    padding: 1rem 2rem; background: var(--jade-dk); color: white;
+    font-family: var(--sans); font-size: 0.9rem; letter-spacing: 0.05em;
+    border-left: 3px solid var(--jade-lt);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s ease;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 0; border-top: 1px solid var(--border);
+    background: var(--ink);
+  }
+
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: var(--serif); font-size: 1rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.1em;
+  }
+  .footer-brand span { display: block; font-family: var(--sans); font-size: 0.75rem; color: var(--muted); font-weight: 300; margin-top: 0.2rem; letter-spacing: 0.1em; }
+
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── SCROLL TOP ── */
+  #scrollTop {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+    width: 44px; height: 44px;
+    background: var(--ink-90); border: 1px solid var(--border);
+    color: var(--gold); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.3s;
+    opacity: 0; pointer-events: none;
+  }
+  #scrollTop.visible { opacity: 1; pointer-events: auto; }
+  #scrollTop:hover { background: var(--ink-80); border-color: var(--gold-dk); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .systems-grid { grid-template-columns: repeat(3, 1fr); }
+    .books-grid { grid-template-columns: repeat(2, 1fr); }
+    .founder-layout { grid-template-columns: 220px 1fr; gap: 2.5rem; }
+    .portrait-frame { width: 200px; height: 260px; }
+  }
+
+  @media (max-width: 768px) {
+    #nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; padding: 80px 1.5rem 3rem; min-height: auto; gap: 3rem; }
+    .hero-right { display: none; }
+    .hero-left { padding-right: 0; }
+
+    .about-columns { grid-template-columns: 1fr; gap: 2.5rem; }
+    .founder-layout { grid-template-columns: 1fr; }
+    .portrait-frame { width: 100%; height: 200px; }
+    .founder-works { grid-template-columns: 1fr; }
+    .phil-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .systems-grid { grid-template-columns: repeat(2, 1fr); }
+    .ktree-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .manifesto-commitments { grid-template-columns: 1fr; }
+    .charter-grid { grid-template-columns: 1fr; }
+    .charter-principles { grid-template-columns: 1fr; }
+    .beliefs-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .books-grid { grid-template-columns: 1fr; }
+    .trilogy-grid { grid-template-columns: 1fr; }
+    .founder-works { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    section { padding: 60px 0; }
+  }
+
+  @media (max-width: 480px) {
+    .systems-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+    .section-title { font-size: 2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hex-ring { animation: none; }
+    .hex-float { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">
+    <span class="glyph">䷀</span>
+    霝動易學
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">關於</a></li>
+    <li><a href="#founder">創辦人</a></li>
+    <li><a href="#philosophy">理念</a></li>
+    <li><a href="#systems">五大體系</a></li>
+    <li><a href="#manifesto">霝動宣言</a></li>
+    <li><a href="#charter">憲章</a></li>
+    <li><a href="#publications">出版</a></li>
+    <li><a href="#contact">聯絡</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="選單">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <ul>
+    <li><a href="#about">關於霝動易學</a></li>
+    <li><a href="#founder">創辦人介紹</a></li>
+    <li><a href="#philosophy">理念與願景</a></li>
+    <li><a href="#systems">五大體系</a></li>
+    <li><a href="#manifesto">霝動宣言</a></li>
+    <li><a href="#charter">霝動憲章</a></li>
+    <li><a href="#publications">出版計畫</a></li>
+    <li><a href="#contact">聯絡方式</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">現代易學知識平台</div>
+
+    <h1 class="hero-title reveal reveal-delay-1">
+      <span class="highlight">霝動</span><br>易學
+    </h1>
+
+    <p class="hero-sub reveal reveal-delay-2">讀懂易經．理解未來</p>
+
+    <p class="hero-desc reveal reveal-delay-3">
+      當世界變化愈來愈快，我們需要的不只是更多資訊，而是理解變化的能力。<br>
+      霝動易學以現代語言重新詮釋《易經》，建立兼具哲學深度、實踐價值與未來視野的現代易學體系。
+    </p>
+
+    <div class="hero-actions reveal reveal-delay-4">
+      <a href="#systems" class="btn-primary">探索五大體系</a>
+      <a href="#manifesto" class="btn-outline">閱讀霝動宣言</a>
+    </div>
+  </div>
+
+  <div class="hero-right reveal reveal-delay-2">
+    <div class="hex-stage">
+      <div class="hex-ring"></div>
+      <div class="hex-ring"></div>
+      <div class="hex-ring"></div>
+
+      <div class="hex-floats" id="hexFloats"></div>
+
+      <div class="hex-center">
+        <span class="hex-symbol" id="hexSymbol">䷀</span>
+        <span class="hex-name" id="hexName">乾・天</span>
+        <span class="hex-number" id="hexNumber">第一卦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-columns">
+      <div class="about-left">
+        <div class="section-label reveal">關於霝動易學</div>
+        <h2 class="section-title reveal reveal-delay-1">以《易經》<br>理解變化</h2>
+        <p class="section-sub reveal reveal-delay-2">群經之首・大道之源</p>
+
+        <div class="section-body reveal reveal-delay-3">
+          <p>《易經》流傳三千餘年，被譽為「群經之首、大道之源」。它所研究的，並非宿命，也不只是占卜，而是宇宙、人生與萬物運行的變化規律。</p>
+          <p>人工智慧正在改變工作、教育與生活；數位科技重塑社會，也重新定義人類與智慧的關係。面對快速演化的時代，真正珍貴的不只是答案，而是能夠理解變化、掌握方向的智慧。</p>
+          <p>霝動易學，便誕生於這樣的思考之中。我們希望讓古老智慧能回應當代問題，並參與未來文明的對話。</p>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="beliefs-grid reveal reveal-delay-1">
+          <div class="belief-card">
+            <p><strong>易經不是迷信</strong>而是一門研究變化規律的智慧體系，提供洞察世界的思維方法。</p>
+          </div>
+          <div class="belief-card">
+            <p><strong>占卜不是預言</strong>而是洞察趨勢、理解當下的思辨工具，看見事件的脈絡與方向。</p>
+          </div>
+          <div class="belief-card">
+            <p><strong>學習不是等待</strong>培養在變化中做出正確選擇的能力，而非被動等待命運的答案。</p>
+          </div>
+          <div class="belief-card">
+            <p><strong>智慧不只知道未來</strong>而是理解未來如何形成，讓人在不確定中保持清明與方向。</p>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-item reveal reveal-delay-2">
+            <div class="stat-icon">📚</div>
+            <div class="stat-text"><strong>五大核心系統</strong>易理・三易法・易經麻將・AI解易經・未來文明，構成完整知識架構</div>
+          </div>
+          <div class="stat-item reveal reveal-delay-3">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-text"><strong>AI解易經系列</strong>共九冊，以現代語言重新解讀六十四卦，探索易經在人工智慧時代的價值</div>
+          </div>
+          <div class="stat-item reveal reveal-delay-4">
+            <div class="stat-icon">🌏</div>
+            <div class="stat-text"><strong>未來文明三部曲</strong>以六十四卦為框架探討科技、生命與未來社會，建立二十一世紀易學體系</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="container">
+    <div class="founder-layout">
+      <div class="founder-portrait reveal">
+        <div class="portrait-frame">
+          <span class="portrait-hex">䷀</span>
+          <div class="portrait-name">
+            <h3>陳易生</h3>
+            <p>霝動易學創辦人</p>
+          </div>
+        </div>
+        <div class="founder-corner tl"></div>
+        <div class="founder-corner br"></div>
+      </div>
+
+      <div class="founder-content">
+        <div class="section-label reveal">創辦人介紹</div>
+        <h2 class="section-title reveal reveal-delay-1">陳易生</h2>
+
+        <div class="founder-title-tag reveal reveal-delay-2">
+          <span class="tag">霝動易學創辦人</span>
+          <span class="tag">《AI解易經》1-9冊作者</span>
+          <span class="tag">《六十四卦未來文明史》三部曲作者</span>
+        </div>
+
+        <div class="founder-body reveal reveal-delay-3">
+          <p>三十多年來，陳易生持續研究《易經》，從傳統易理、象數思維與占卜實踐出發，逐步將研究視野延伸至人工智慧、系統思考與文明演化。</p>
+          <p>在他看來，《易經》從來不是一本只屬於古代的經典，而是一套理解變化的智慧。無論是人生的選擇、社會的轉型，或人工智慧帶來的新時代，《易經》所探討的核心始終只有一件事——<strong>變化如何發生，以及人應如何面對變化。</strong></p>
+          <p>也因此，他開始思考：如果《易經》研究的是變化，那麼它是否也能成為理解人工智慧與未來文明的重要思想工具？這個問題，成為霝動易學誕生的起點。</p>
+        </div>
+
+        <div class="founder-quote reveal reveal-delay-4">
+          <p>「我希望有一天，人們談論《易經》時，想到的不只是占卜，而是一套理解世界的方法；談論人工智慧時，想到的不只是科技，而是人類如何以智慧迎向新的文明。」</p>
+          <cite>— 陳易生，霝動易學創辦人</cite>
+        </div>
+
+        <div class="founder-works reveal reveal-delay-5">
+          <div class="work-item">
+            <div class="w-title">《AI解易經》系列</div>
+            <div class="w-desc">以現代語言重新解讀六十四卦，探索易經在人工智慧時代的深層價值</div>
+          </div>
+          <div class="work-item">
+            <div class="w-title">《六十四卦未來文明史》</div>
+            <div class="w-desc">以六十四卦作為文明演化的思考框架，探討科技、生命與未來社會</div>
+          </div>
+          <div class="work-item">
+            <div class="w-title">易經麻將系統</div>
+            <div class="w-desc">結合易學與互動學習，讓抽象的卦象轉化為可體驗、可實踐的教育工具</div>
+          </div>
+          <div class="work-item">
+            <div class="w-title">三易法系統</div>
+            <div class="w-desc">整合大衍之數、梅花易數與易經麻將，建立多維度理解變化的方法體系</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="phil-layout">
+      <div class="phil-left">
+        <div class="section-label reveal">理念與願景</div>
+        <h2 class="section-title reveal reveal-delay-1">以《易經》<br>理解變化<br>以智慧面向未來</h2>
+        <p class="section-sub reveal reveal-delay-2">三項核心使命</p>
+
+        <div class="section-body reveal reveal-delay-3">
+          <p>人類正處於一個快速演化的時代。人工智慧改變了知識的生成方式，數位科技重塑了社會結構。面對持續變化的世界，人們需要的不只是更多資訊，而是一套能夠理解變化、洞察趨勢、做出判斷的思維方法。</p>
+          <p>《易經》所關注的，不是固定的答案，而是萬事萬物如何在變化中形成、發展與轉化。它提供的不只是哲學思想，更是一種觀察世界、理解人生與面對未來的方法。</p>
+        </div>
+
+        <div class="mission-list reveal reveal-delay-4">
+          <div class="mission-item">
+            <div class="mission-num">一</div>
+            <div class="mission-text"><strong>推動易經現代化</strong>以現代語言、系統化知識與多元教育方式，降低學習門檻，使《易經》成為更多人可以理解與運用的智慧。</div>
+          </div>
+          <div class="mission-item">
+            <div class="mission-num">二</div>
+            <div class="mission-text"><strong>建立現代易學體系</strong>整合易理研究、三易法、易經麻將、AI解易經與未來文明研究，形成具有理論深度與實踐價值的知識架構。</div>
+          </div>
+          <div class="mission-item">
+            <div class="mission-num">三</div>
+            <div class="mission-text"><strong>促進東方智慧與未來文明的對話</strong>從《易經》的視角思考人工智慧、數位文明與人類未來，使傳統智慧參與當代與未來的重要議題。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phil-right">
+        <div class="phil-pillars">
+          <div class="pillar reveal">
+            <div class="pillar-num">01</div>
+            <h4>易經是一門研究變化的智慧</h4>
+            <p>在霝動易學的觀點中，《易經》並非神秘文化，也不只是占卜經典，而是一套研究變化規律的思想體系。它幫助我們理解局勢如何形成、選擇如何影響結果，以及人在變化之中如何保持判斷與方向。</p>
+          </div>
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-num">02</div>
+            <h4>占卜是一種思考方法</h4>
+            <p>占卜的價值，不在於預言未來，而在於提供一個重新觀察問題的角度。卦象呈現的是當下的條件、關係與趨勢，而非不可改變的命運。真正重要的，是能否透過卦象看見事件的脈絡，進而做出更成熟的判斷。</p>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-num">03</div>
+            <h4>科技與智慧可以同行</h4>
+            <p>人工智慧代表科技的快速進步，《易經》承載東方智慧的長期累積。兩者都在探索同一個課題——如何理解世界的規律，並建立更好的決策。科技提升人類的能力，而智慧則決定能力應如何運用。</p>
+          </div>
+          <div class="pillar reveal reveal-delay-3">
+            <div class="pillar-num">04</div>
+            <h4>真正的傳承是讓智慧持續回應新時代</h4>
+            <p>我們期待建立一個持續成長的知識平台，透過出版、教育、研究、社群與數位工具，讓更多人能以《易經》理解自己、理解世界，並理解文明正在發生的變化。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SYSTEMS -->
+<section id="systems">
+  <div class="systems-bg">易</div>
+  <div class="container">
+    <div class="systems-intro">
+      <div class="section-label reveal">霝動易學體系</div>
+      <h2 class="section-title reveal reveal-delay-1">五大核心系統</h2>
+      <p class="section-sub reveal reveal-delay-2">以《易經》為根，以未來為向</p>
+      <p class="section-body reveal reveal-delay-3">霝動易學以《易經》為核心，逐步建構五大知識系統，形成完整的思想架構。五大系統並非彼此獨立，而是由淺入深、相互支撐——從理解、觀察、實踐、創新，到探索未來，構成完整的學習與研究路徑。</p>
+    </div>
+
+    <div class="systems-grid">
+      <div class="system-card reveal">
+        <div class="sys-num">系統一</div>
+        <div class="sys-glyph">☰</div>
+        <div class="sys-title">易理系統</div>
+        <div class="sys-tag">理解變化</div>
+        <div class="sys-desc">研究陰陽、四象、八卦、六十四卦、爻位與象數思維，建立理解世界與人生的基本框架。</div>
+        <div class="sys-question">世界如何變化？</div>
+      </div>
+      <div class="system-card reveal reveal-delay-1">
+        <div class="sys-num">系統二</div>
+        <div class="sys-glyph">☷</div>
+        <div class="sys-title">三易法系統</div>
+        <div class="sys-tag">觀察變化</div>
+        <div class="sys-desc">整合大衍之數、梅花易數與易經麻將，建立「三易法」分析架構，從不同角度理解同一事件的發展趨勢。</div>
+        <div class="sys-question">如何理解正在發生的變化？</div>
+      </div>
+      <div class="system-card reveal reveal-delay-2">
+        <div class="sys-num">系統三</div>
+        <div class="sys-glyph">䷀</div>
+        <div class="sys-title">易經麻將系統</div>
+        <div class="sys-tag">體驗變化</div>
+        <div class="sys-desc">將六十四卦轉化為互動式學習工具，透過牌局中的選擇、時機與決策，讓抽象的易理變得具體而可體驗。</div>
+        <div class="sys-question">如何在實踐中學習變化？</div>
+      </div>
+      <div class="system-card reveal reveal-delay-3">
+        <div class="sys-num">系統四</div>
+        <div class="sys-glyph">🤖</div>
+        <div class="sys-title">AI解易經系統</div>
+        <div class="sys-tag">詮釋變化</div>
+        <div class="sys-desc">運用現代語言、知識整理與人工智慧工具，重新詮釋《易經》，降低學習門檻，同時探索易經在AI時代的價值。</div>
+        <div class="sys-question">如何讓古老智慧回應現代世界？</div>
+      </div>
+      <div class="system-card reveal reveal-delay-4">
+        <div class="sys-num">系統五</div>
+        <div class="sys-glyph">🌐</div>
+        <div class="sys-title">未來文明系統</div>
+        <div class="sys-tag">探索變化</div>
+        <div class="sys-desc">以六十四卦為思想框架，探討人工智慧、數位永生、人機共生、智慧社會與文明演化等議題，思考東方智慧如何參與未來世界。</div>
+        <div class="sys-question">變化將帶領人類走向何方？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- KNOWLEDGE -->
+<section id="knowledge">
+  <div class="container">
+    <div class="ktree-layout">
+      <div class="ktree-left">
+        <div class="section-label reveal">知識架構</div>
+        <h2 class="section-title reveal reveal-delay-1">霝動易學<br>知識樹</h2>
+        <p class="section-sub reveal reveal-delay-2">從知識體系到智慧平台</p>
+
+        <div class="section-body reveal reveal-delay-3">
+          <p>五大系統共同構成霝動易學的知識樹，也形成從個人成長、教育實踐到文明研究的完整發展藍圖。</p>
+          <p>霝動易學不是為了回到過去，而是以《易經》的智慧理解今天，面向未來。真正的傳承，不只是保存經典，而是讓經典持續回應新的時代；真正的創新，不是捨棄傳統，而是讓智慧在新的文明中持續成長。</p>
+        </div>
+
+        <div class="mission-list reveal reveal-delay-4">
+          <div class="mission-item">
+            <div class="stat-icon" style="padding-top:2px">📖</div>
+            <div class="mission-text"><strong>現代易學出版計畫</strong>系統化整理易學知識，以現代讀者能理解的語言出版</div>
+          </div>
+          <div class="mission-item">
+            <div class="stat-icon" style="padding-top:2px">💻</div>
+            <div class="mission-text"><strong>AI輔助學習平台</strong>運用人工智慧建立互動式易學學習體驗</div>
+          </div>
+          <div class="mission-item">
+            <div class="stat-icon" style="padding-top:2px">🌍</div>
+            <div class="mission-text"><strong>跨領域交流與國際合作</strong>促進東方智慧與全球文明的深度對話</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ktree-right reveal reveal-delay-2">
+        <div class="ktree-visual">
+          <div class="tree-root">
+            <h4>《易經》— 研究變化的核心</h4>
+          </div>
+          <div class="tree-branches">
+            <div class="tree-branch">
+              <div class="branch-name">易理系統</div>
+              <div class="branch-tag">陰陽・八卦・六十四卦・象數</div>
+            </div>
+            <div class="tree-branch">
+              <div class="branch-name">三易法系統</div>
+              <div class="branch-tag">大衍之數・梅花易數・易經麻將</div>
+            </div>
+            <div class="tree-branch">
+              <div class="branch-name">易經麻將系統</div>
+              <div class="branch-tag">互動學習・實踐體驗・創新教育</div>
+            </div>
+            <div class="tree-branch">
+              <div class="branch-name">AI解易經系統</div>
+              <div class="branch-tag">現代詮釋・知識整理・AI輔助</div>
+            </div>
+            <div class="tree-branch">
+              <div class="branch-name">未來文明系統</div>
+              <div class="branch-tag">人工智慧・數位永生・人機共生</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 2rem; border: 1px solid var(--border); background: var(--ink-90);">
+          <div class="section-label" style="margin-bottom:1rem">霝動易學的願景</div>
+          <p style="font-family: var(--serif); font-size: 0.95rem; line-height: 1.9; color: var(--text);">
+            我們期待建立一套屬於二十一世紀的現代易學體系，使《易經》不只是文化遺產，更成為理解變化、培養思辨與探索未來的重要方法。
+          </p>
+          <p style="font-family: var(--serif); font-size: 0.95rem; line-height: 1.9; color: var(--text); margin-top: 0.8rem;">
+            <strong style="color: var(--cream);">讀懂易經，不只是理解過去；更是理解正在形成的未來。</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-bg"></div>
+  <div class="container">
+    <div class="manifesto-inner">
+      <div class="manifesto-header reveal">
+        <div class="section-label" style="justify-content:center">霝動宣言</div>
+        <h2 class="section-title" style="text-align:center">以變知天地<br>以智見未來</h2>
+        <p class="section-sub" style="text-align:center">天地有變，智慧無疆</p>
+      </div>
+
+      <div class="manifesto-blocks">
+        <div class="manifesto-block reveal">
+          <span class="block-label">關於易經</span>
+          <p>世界從未停止變化。宇宙在變，生命在變，文明也在變。每一次變化，都帶來新的秩序；每一次轉折，都孕育新的可能。《易經》將這種永恆的規律稱為「易」。</p>
+          <p><strong>《易經》不是一本預言未來的書。它是一部研究變化的經典。</strong></p>
+          <p>它所關心的，不是命運是否注定，而是萬事萬物如何形成、發展與轉化。真正的智慧，不在知道答案，而在理解答案如何產生。真正的自由，不在逃避變化，而在學會與變化同行。</p>
+        </div>
+
+        <div class="manifesto-block reveal reveal-delay-1">
+          <span class="block-label">關於時代</span>
+          <p>智慧，應當回應每一個時代。三千年前，《易經》幫助人們理解天地與人生。今天，人工智慧、數位科技與全球文明正在重新定義世界。</p>
+          <p><strong>古老智慧不應停留於歷史。它應走進今天，也走向未來。</strong></p>
+          <p>因此，我們以現代語言重新詮釋《易經》，讓東方智慧能與科技發展對話，與未來文明同行。</p>
+        </div>
+
+        <div class="manifesto-block reveal reveal-delay-2">
+          <span class="block-label">關於科技與智慧</span>
+          <p>科技提供能力。智慧決定方向。</p>
+          <p>人工智慧可以分析資訊，卻不能替代人類思考價值；可以提升效率，卻不能決定文明應走向何方。</p>
+          <p><strong>未來真正重要的，不只是更強大的科技，而是更成熟的智慧。當科技與智慧同行，人類才能創造值得期待的未來。</strong></p>
+        </div>
+
+        <div class="manifesto-block reveal reveal-delay-3">
+          <span class="block-label">關於學習</span>
+          <p>學習《易經》，不是回到過去，而是培養面對未來的能力。</p>
+          <p>透過理解變化，我們學會判斷；透過理解自己，我們學會成長；透過理解世界，我們學會承擔。《易經》的價值，不只是解釋人生，更是幫助人們在不確定的時代，保持清明與方向。</p>
+        </div>
+
+        <div class="manifesto-block reveal reveal-delay-4">
+          <span class="block-label">我們共同承諾</span>
+          <div class="manifesto-commitments">
+            <div class="commitment">以開放的心學習</div>
+            <div class="commitment">以理性的態度思考</div>
+            <div class="commitment">以實踐驗證知識</div>
+            <div class="commitment">以創新延續傳統</div>
+            <div class="commitment">以智慧回應科技</div>
+            <div class="commitment">以理解迎向未來</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="manifesto-coda reveal reveal-delay-5">
+        <div class="coda-line">天地有變，智慧無疆。</div>
+        <div class="coda-line" style="font-size:1.1rem; color: var(--text);">以《易經》理解變化，以智慧探索未來。</div>
+        <div class="coda-sub" style="margin-top:1.5rem">霝動易學・讀懂易經．理解未來</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CHARTER -->
+<section id="charter">
+  <div class="container">
+    <div style="max-width: 680px; margin-bottom: 3rem;">
+      <div class="section-label reveal">霝動易學憲章</div>
+      <h2 class="section-title reveal reveal-delay-1">共同遵循的<br>基本原則</h2>
+      <p class="section-sub reveal reveal-delay-2">尊重經典・理解變化・知行合一・開放創新</p>
+      <p class="section-body reveal reveal-delay-3">霝動易學以《易經》為思想根基，致力於建立一套面向二十一世紀的現代易學體系。我們尊重經典，重視實踐；承襲傳統，擁抱創新；相信智慧應回應時代，知識應服務人類。</p>
+    </div>
+
+    <div class="charter-grid">
+      <div class="charter-card reveal">
+        <span class="chap-label">第一章</span>
+        <h4>宗旨</h4>
+        <p>霝動易學以《易經》為核心，推動現代易學的研究、教育與傳播。我們致力於：</p>
+        <ul>
+          <li>建立現代易學知識體系</li>
+          <li>推動易經現代化與普及化</li>
+          <li>促進東方智慧與現代科技的對話</li>
+          <li>探索人工智慧時代的文明發展</li>
+          <li>培養具有思辨能力與人文關懷的新世代</li>
+        </ul>
+      </div>
+
+      <div class="charter-card reveal reveal-delay-1">
+        <span class="chap-label">第二章</span>
+        <h4>核心價值</h4>
+        <div class="charter-principles">
+          <div class="principle">
+            <h5>尊重經典</h5>
+            <p>在理解中創新，而非脫離經典，重視原典研究與文化傳承。</p>
+          </div>
+          <div class="principle">
+            <h5>理解變化</h5>
+            <p>以理性觀察、系統思考與持續學習面對不確定的未來。</p>
+          </div>
+          <div class="principle">
+            <h5>知行合一</h5>
+            <p>知識的價值在於實踐，使智慧成為行動的力量。</p>
+          </div>
+          <div class="principle">
+            <h5>開放交流</h5>
+            <p>尊重不同學術觀點，倡導跨領域合作與深度對話。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="charter-card reveal">
+        <span class="chap-label">第三章</span>
+        <h4>實踐原則</h4>
+        <ul>
+          <li><strong>以誠信立學</strong>尊重事實，重視研究倫理，不誇大、不誤導</li>
+          <li><strong>以理性求知</strong>鼓勵獨立思考、理性討論與多元觀點</li>
+          <li><strong>以教育育人</strong>透過出版、課程與數位平台降低學習門檻</li>
+          <li><strong>以創新傳承</strong>讓傳統文化在新的時代持續發展</li>
+        </ul>
+      </div>
+
+      <div class="charter-card reveal reveal-delay-1">
+        <span class="chap-label">第四章 / 第五章</span>
+        <h4>發展方向與共同承諾</h4>
+        <p>霝動易學將持續推動現代易學理論研究、三易法系統建構、易經麻將教育應用、AI解易經知識平台、未來文明研究，以及跨領域學術合作。</p>
+        <ul>
+          <li>尊重知識，誠信研究</li>
+          <li>尊重經典，勇於創新</li>
+          <li>尊重多元，理性交流</li>
+          <li>尊重生命，關懷社會</li>
+          <li>尊重未來，持續學習</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="charter-footer reveal reveal-delay-2">
+      <p>霝動易學不是終點，而是一段持續探索的旅程。</p>
+      <p>讓經典承載歷史，也照亮未來。</p>
+      <span class="charter-motto">霝動易學憲章・讀懂易經．理解未來</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="pub-intro">
+      <div class="section-label reveal">出版計畫</div>
+      <h2 class="section-title reveal reveal-delay-1">霝動易學出版</h2>
+      <p class="section-sub reveal reveal-delay-2">現代易學知識體系的文字結晶</p>
+      <div class="section-body reveal reveal-delay-3">
+        <p>霝動易學透過系統化出版，將易學知識以現代讀者能理解的語言重新詮釋。目前已規劃兩大系列，共同構成二十一世紀現代易學的文字基礎。</p>
+      </div>
+    </div>
+
+    <div class="pub-series">
+      <div class="pub-series-title reveal">《AI解易經》系列</div>
+      <div class="books-grid">
+        <div class="book-card reveal">
+          <div class="book-vol">第一冊</div>
+          <div class="book-title">理解易經：基礎篇</div>
+          <div class="book-desc">建立學習易經的思維基礎，從陰陽、八卦到六十四卦的核心概念入門</div>
+          <div class="book-tag">基礎入門</div>
+        </div>
+        <div class="book-card reveal reveal-delay-1">
+          <div class="book-vol">第二冊</div>
+          <div class="book-title">理解易經：進階篇</div>
+          <div class="book-desc">深入象數思維與爻位關係，建立系統性理解易經的分析框架</div>
+          <div class="book-tag">進階研究</div>
+        </div>
+        <div class="book-card reveal reveal-delay-2">
+          <div class="book-vol">第三冊</div>
+          <div class="book-title">運用易經：入世篇</div>
+          <div class="book-desc">將易學應用於現代社會與人際關係，從個人到組織的實踐智慧</div>
+          <div class="book-tag">實踐應用</div>
+        </div>
+        <div class="book-card reveal reveal-delay-3">
+          <div class="book-vol">第四冊</div>
+          <div class="book-title">運用易經：修身篇</div>
+          <div class="book-desc">以易學為鏡，探索自我成長、心性修煉與生命智慧的實踐路徑</div>
+          <div class="book-tag">個人成長</div>
+        </div>
+        <div class="book-card reveal reveal-delay-4">
+          <div class="book-vol">第五冊</div>
+          <div class="book-title">運用易經：決策篇</div>
+          <div class="book-desc">以三易法為工具，建立面對複雜情境的判斷力與決策智慧</div>
+          <div class="book-tag">決策思維</div>
+        </div>
+        <div class="book-card reveal reveal-delay-5">
+          <div class="book-vol">第六冊</div>
+          <div class="book-title">AI易學：思想篇</div>
+          <div class="book-desc">探索人工智慧與易學思想的交匯，以東方智慧理解AI時代的核心課題</div>
+          <div class="book-tag">AI × 易學</div>
+        </div>
+        <div class="book-card reveal">
+          <div class="book-vol">第七冊</div>
+          <div class="book-title">AI易學：文明篇</div>
+          <div class="book-desc">以易經視角思考數位文明的演化，探討人機共生的未來文明形態</div>
+          <div class="book-tag">文明研究</div>
+        </div>
+        <div class="book-card reveal reveal-delay-1">
+          <div class="book-vol">第八冊</div>
+          <div class="book-title">六十四卦全解（上）</div>
+          <div class="book-desc">以現代語言完整詮釋三十二卦，兼顧傳統義理與當代應用</div>
+          <div class="book-tag">完整解卦</div>
+        </div>
+        <div class="book-card reveal reveal-delay-2">
+          <div class="book-vol">第九冊</div>
+          <div class="book-title">六十四卦全解（下）</div>
+          <div class="book-desc">完成六十四卦的現代詮釋，形成完整的當代易經知識體系</div>
+          <div class="book-tag">完整解卦</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-series">
+      <div class="pub-series-title reveal">《六十四卦未來文明史》三部曲</div>
+      <div class="trilogy-grid">
+        <div class="trilogy-card reveal">
+          <div class="t-num">第一部</div>
+          <div class="t-title">人工智慧紀元</div>
+          <div class="t-desc">以六十四卦為思想框架，探討AI文明的誕生：從創造智慧，到創造新的文明。</div>
+        </div>
+        <div class="trilogy-card reveal reveal-delay-1">
+          <div class="t-num">第二部</div>
+          <div class="t-title">數位永生紀元</div>
+          <div class="t-desc">探索人類定義的重構：從肉體生命，到數位生命。</div>
+        </div>
+        <div class="trilogy-card reveal reveal-delay-2">
+          <div class="t-num">第三部</div>
+          <div class="t-title">後人類紀元</div>
+          <div class="t-desc">探索AI文明的歸宿：從人類文明，到後人類文明。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="section-label reveal">聯絡方式</div>
+        <h2 class="section-title reveal reveal-delay-1">與霝動易學<br>展開對話</h2>
+        <p class="section-sub reveal reveal-delay-2">讀懂易經，共探未來</p>
+        <p class="section-body reveal reveal-delay-3">無論您是對現代易學有興趣的學習者、研究者，或希望合作推動易學教育的夥伴，我們都歡迎您與霝動易學展開對話。</p>
+
+        <div class="contact-info" style="margin-top: 2rem;">
+          <a href="mailto:yijing.mahjong@gmail.com" class="contact-item reveal reveal-delay-2">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text">
+              <strong>客服信箱</strong>
+              <span>yijing.mahjong@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:0987718935" class="contact-item reveal reveal-delay-3">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text">
+              <strong>聯絡電話</strong>
+              <span>0987-718935</span>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/PlayDivination" target="_blank" rel="noopener" class="contact-item reveal reveal-delay-4">
+            <div class="contact-icon">📘</div>
+            <div class="contact-text">
+              <strong>Facebook 粉絲專頁</strong>
+              <span>facebook.com/PlayDivination</span>
+            </div>
+          </a>
+          <a href="https://lin.ee/zrphQfi" target="_blank" rel="noopener" class="contact-item reveal reveal-delay-5">
+            <div class="contact-icon">💬</div>
+            <div class="contact-text">
+              <strong>Line 官方帳號</strong>
+              <span>lin.ee/zrphQfi</span>
+            </div>
+          </a>
+          <a href="https://adslbaby88-rgb.github.io/ijing/" target="_blank" rel="noopener" class="contact-item reveal reveal-delay-6">
+            <div class="contact-icon">🌐</div>
+            <div class="contact-text">
+              <strong>霝動易學官網</strong>
+              <span>adslbaby88-rgb.github.io/ijing</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="section-label reveal" style="margin-top:0">傳送訊息</div>
+        <div class="contact-form reveal reveal-delay-1">
+          <div class="form-group">
+            <label for="f-name">您的姓名</label>
+            <input type="text" id="f-name" placeholder="請輸入您的姓名">
+          </div>
+          <div class="form-group">
+            <label for="f-email">電子郵件</label>
+            <input type="email" id="f-email" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label for="f-topic">主題</label>
+            <select id="f-topic">
+              <option value="">請選擇主題</option>
+              <option>易學學習諮詢</option>
+              <option>出版品查詢</option>
+              <option>課程與教育合作</option>
+              <option>AI易學平台</option>
+              <option>易經麻將系統</option>
+              <option>媒體採訪邀約</option>
+              <option>其他事項</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-msg">您的訊息</label>
+            <textarea id="f-msg" placeholder="請描述您的問題或想法…"></textarea>
+          </div>
+          <button class="btn-primary" onclick="sendForm()" style="width:100%; padding: 1rem 2rem; font-size: 0.9rem;">
+            傳送訊息
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        霝動易學
+        <span>讀懂易經．理解未來 © 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about">關於</a>
+        <a href="#founder">創辦人</a>
+        <a href="#systems">五大體系</a>
+        <a href="#manifesto">霝動宣言</a>
+        <a href="#charter">憲章</a>
+        <a href="#publications">出版</a>
+        <a href="#contact">聯絡</a>
+      </div>
+      <div class="footer-copy">以《易經》理解變化・以智慧探索未來</div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">訊息已傳送，感謝您的聯繫！</div>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂部">↑</button>
+
+<script>
+// ── Hexagram Data ──
+const hexagrams = [
+  { char: '䷀', name: '乾・天', num: '第一卦' },
+  { char: '䷁', name: '坤・地', num: '第二卦' },
+  { char: '䷂', name: '屯・雷水', num: '第三卦' },
+  { char: '䷃', name: '蒙・山水', num: '第四卦' },
+  { char: '䷄', name: '需・水天', num: '第五卦' },
+  { char: '䷅', name: '訟・天水', num: '第六卦' },
+  { char: '䷆', name: '師・地水', num: '第七卦' },
+  { char: '䷇', name: '比・水地', num: '第八卦' },
+  { char: '䷈', name: '小畜・風天', num: '第九卦' },
+  { char: '䷉', name: '履・天澤', num: '第十卦' },
+  { char: '䷊', name: '泰・地天', num: '第十一卦' },
+  { char: '䷋', name: '否・天地', num: '第十二卦' },
+  { char: '䷌', name: '同人・天火', num: '第十三卦' },
+  { char: '䷍', name: '大有・火天', num: '第十四卦' },
+  { char: '䷎', name: '謙・地山', num: '第十五卦' },
+  { char: '䷏', name: '豫・雷地', num: '第十六卦' },
+  { char: '䷐', name: '隨・澤雷', num: '第十七卦' },
+  { char: '䷑', name: '蠱・山風', num: '第十八卦' },
+  { char: '䷒', name: '臨・地澤', num: '第十九卦' },
+  { char: '䷓', name: '觀・風地', num: '第二十卦' },
+  { char: '䷔', name: '噬嗑・火雷', num: '第二十一卦' },
+  { char: '䷕', name: '賁・山火', num: '第二十二卦' },
+  { char: '䷖', name: '剝・山地', num: '第二十三卦' },
+  { char: '䷗', name: '復・地雷', num: '第二十四卦' },
+  { char: '䷘', name: '無妄・天雷', num: '第二十五卦' },
+  { char: '䷙', name: '大畜・山天', num: '第二十六卦' },
+  { char: '䷚', name: '頤・山雷', num: '第二十七卦' },
+  { char: '䷛', name: '大過・澤風', num: '第二十八卦' },
+  { char: '䷜', name: '坎・水', num: '第二十九卦' },
+  { char: '䷝', name: '離・火', num: '第三十卦' },
+  { char: '䷞', name: '咸・澤山', num: '第三十一卦' },
+  { char: '䷟', name: '恆・雷風', num: '第三十二卦' },
+  { char: '䷠', name: '遯・天山', num: '第三十三卦' },
+  { char: '䷡', name: '大壯・雷天', num: '第三十四卦' },
+  { char: '䷢', name: '晉・火地', num: '第三十五卦' },
+  { char: '䷣', name: '明夷・地火', num: '第三十六卦' },
+  { char: '䷤', name: '家人・風火', num: '第三十七卦' },
+  { char: '䷥', name: '睽・火澤', num: '第三十八卦' },
+  { char: '䷦', name: '蹇・水山', num: '第三十九卦' },
+  { char: '䷧', name: '解・雷水', num: '第四十卦' },
+  { char: '䷨', name: '損・山澤', num: '第四十一卦' },
+  { char: '䷩', name: '益・風雷', num: '第四十二卦' },
+  { char: '䷪', name: '夬・澤天', num: '第四十三卦' },
+  { char: '䷫', name: '姤・天風', num: '第四十四卦' },
+  { char: '䷬', name: '萃・澤地', num: '第四十五卦' },
+  { char: '䷭', name: '升・地風', num: '第四十六卦' },
+  { char: '䷮', name: '困・澤水', num: '第四十七卦' },
+  { char: '䷯', name: '井・水風', num: '第四十八卦' },
+  { char: '䷰', name: '革・澤火', num: '第四十九卦' },
+  { char: '䷱', name: '鼎・火風', num: '第五十卦' },
+  { char: '䷲', name: '震・雷', num: '第五十一卦' },
+  { char: '䷳', name: '艮・山', num: '第五十二卦' },
+  { char: '䷴', name: '漸・風山', num: '第五十三卦' },
+  { char: '䷵', name: '歸妹・雷澤', num: '第五十四卦' },
+  { char: '䷶', name: '豐・雷火', num: '第五十五卦' },
+  { char: '䷷', name: '旅・火山', num: '第五十六卦' },
+  { char: '䷸', name: '巽・風', num: '第五十七卦' },
+  { char: '䷹', name: '兌・澤', num: '第五十八卦' },
+  { char: '䷺', name: '渙・風水', num: '第五十九卦' },
+  { char: '䷻', name: '節・水澤', num: '第六十卦' },
+  { char: '䷼', name: '中孚・風澤', num: '第六十一卦' },
+  { char: '䷽', name: '小過・雷山', num: '第六十二卦' },
+  { char: '䷾', name: '既濟・水火', num: '第六十三卦' },
+  { char: '䷿', name: '未濟・火水', num: '第六十四卦' },
+];
+
+// ── Hexagram Cycler ──
+let hexIdx = 0;
+const symEl = document.getElementById('hexSymbol');
+const nameEl = document.getElementById('hexName');
+const numEl = document.getElementById('hexNumber');
+
+function cycleHex() {
+  symEl.style.opacity = '0';
+  setTimeout(() => {
+    hexIdx = (hexIdx + 1) % hexagrams.length;
+    symEl.textContent = hexagrams[hexIdx].char;
+    nameEl.textContent = hexagrams[hexIdx].name;
+    numEl.textContent = hexagrams[hexIdx].num;
+    symEl.style.opacity = '1';
+  }, 500);
+}
+setInterval(cycleHex, 3000);
+
+// ── Floating hexagrams ──
+const floats = document.getElementById('hexFloats');
+const positions = [
+  {top:'8%',left:'5%'},{top:'15%',right:'8%'},{top:'75%',left:'3%'},
+  {bottom:'8%',right:'5%'},{top:'40%',left:'-2%'},{top:'50%',right:'-2%'},
+];
+const sampleHex = ['☰','☱','☲','☳','☴','☵','☶','☷'];
+positions.forEach((pos, i) => {
+  const el = document.createElement('span');
+  el.className = 'hex-float';
+  el.textContent = sampleHex[i % sampleHex.length];
+  Object.assign(el.style, pos);
+  el.style.animationDelay = (i * 1.2) + 's';
+  floats.appendChild(el);
+});
+
+// ── Reveal on Scroll ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ── Active nav ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => navObserver.observe(s));
+
+// ── Scroll top button ──
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('visible', window.scrollY > 600);
+});
+
+// ── Mobile nav ──
+const burger = document.getElementById('navBurger');
+const mobileNav = document.getElementById('navMobile');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+mobileNav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  });
+});
+
+// ── Form toast ──
+function sendForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  if (!name || !email) {
+    alert('請填寫姓名與電子郵件。');
+    return;
+  }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-topic').value = '';
+  document.getElementById('f-msg').value = '';
+}
+</script>
+</body>
+</html>
